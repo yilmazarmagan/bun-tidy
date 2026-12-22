@@ -1,0 +1,114 @@
+{
+  "name": "bun-tidy",
+  "displayName": "Bun Tidy",
+  "description": "Lint and format with bun lint and bun fmt: problems while you type, quick fixes and format on save. Unofficial.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yilmazarmagan/bun-tidy.git"
+  },
+  "private": true,
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1f2937",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Linters",
+    "Formatters"
+  ],
+  "keywords": [
+    "bun",
+    "lint",
+    "format",
+    "typescript",
+    "scss"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/bunfig.toml"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "bunfig.toml can load lint plugins, which run code from the workspace."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "bunTidy.fixAll",
+        "title": "Fix All Lint Problems",
+        "category": "Bun Tidy"
+      },
+      {
+        "command": "bunTidy.showOutput",
+        "title": "Show Output",
+        "category": "Bun Tidy"
+      }
+    ],
+    "configuration": {
+      "title": "Bun Tidy",
+      "properties": {
+        "bunTidy.format.enable": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Format files with bun fmt in projects that have a [fmt] section in bunfig.toml."
+        },
+        "bunTidy.lint.enable": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Show bun lint problems in projects that have a [lint] section in bunfig.toml."
+        },
+        "bunTidy.lint.run": {
+          "type": "string",
+          "enum": [
+            "onType",
+            "onSave"
+          ],
+          "enumDescriptions": [
+            "Lint shortly after you stop typing.",
+            "Lint only when you open or save a file."
+          ],
+          "default": "onType",
+          "scope": "resource",
+          "description": "When to lint."
+        },
+        "bunTidy.bunPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Path of the Bun executable. When empty, Bun Tidy uses the PATH and then ~/.bun/bin."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "bun build src/extension.ts --target=node --format=cjs --external=vscode --outfile=dist/extension.js",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "test:e2e": "bun run build && bun test/e2e/run.ts",
+    "check": "bun lint && bun fmt --check && bun run typecheck && bun test",
+    "package": "vsce package --no-dependencies --out bun-tidy.vsix",
+    "vscode:prepublish": "bun run build --minify"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "@types/node": "26.6.12",
+    "@types/vscode": "1.100.0",
+    "@vscode/test-electron": "4.0.0",
+    "@vscode/vsce": "4.1.1",
+    "typescript": "7.1.2"
+  }
+}

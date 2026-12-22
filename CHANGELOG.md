@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0
+
+First version.
+
+- Format files with `bun fmt`, also on save.
+- Show `bun lint` problems when you open, change or save a file.
+- Quick fixes for one problem, and a fix-all action for the file.
+- Separate activation of each tool by the `[fmt]` and `[lint]` sections of `bunfig.toml`.

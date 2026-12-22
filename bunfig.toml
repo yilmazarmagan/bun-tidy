@@ -1,0 +1,17 @@
+[install]
+exact = true
+
+[lint]
+ignorePatterns = ["dist"]
+
+[lint.categories]
+correctness = "error"
+
+[lint.rules]
+curly = ["error", "all"]
+eqeqeq = "error"
+
+[fmt]
+printWidth = 120
+singleQuote = true
+ignorePatterns = ["dist"]
