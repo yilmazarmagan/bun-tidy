@@ -17,7 +17,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   const refresh = async () => {
     linter.lintOpenDocuments();
-    await formatter.refresh();
+    await Promise.all([formatter.refresh(), status.reset()]);
   };
 
   context.subscriptions.push(
@@ -32,11 +32,16 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.workspace.onDidChangeConfiguration((event) => {
       if (event.affectsConfiguration('bunTidy')) {
         linter.lintOpenDocuments();
+        void status.reset();
       }
     }),
+    vscode.window.onDidChangeActiveTextEditor(() => status.refresh()),
     vscode.workspace.onDidOpenTextDocument((document) => linter.lintNow(document)),
     vscode.workspace.onDidSaveTextDocument((document) => linter.lintNow(document)),
-    vscode.workspace.onDidCloseTextDocument((document) => linter.forget(document)),
+    vscode.workspace.onDidCloseTextDocument((document) => {
+      linter.forget(document);
+      status.forget(document);
+    }),
     vscode.workspace.onDidChangeTextDocument(({ document, contentChanges }) => {
       if (contentChanges.length > 0) {
         linter.lintSoon(document);

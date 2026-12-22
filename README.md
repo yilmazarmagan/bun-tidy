@@ -46,6 +46,10 @@ Add this to your VS Code settings:
 
 If other projects use a different formatter, put `editor.defaultFormatter` in the `.vscode/settings.json` of each project.
 
+## Status bar
+
+**✓ Bun Tidy** shows that at least one tool is on for the active file. The tooltip lists the tools. Click the entry to show the output.
+
 ## Settings
 
 | Setting                 | Default  | Description                                                          |
@@ -63,7 +67,7 @@ If other projects use a different formatter, put `editor.defaultFormatter` in th
 ## Problems
 
 - **Nothing happens:** make sure that `bunfig.toml` has the section. If you add the first `bunfig.toml` to an open workspace, run **Developer: Reload Window**.
-- **"Bun Tidy: failed" in the language status menu (`{}`):** run **Bun Tidy: Show Output**. Usually `bunfig.toml` or the file has a syntax error.
+- **Bun Tidy is red in the status bar:** click it to show the output. Usually `bunfig.toml` or the file has a syntax error.
 - **Restricted Mode:** Bun Tidy does not run in an untrusted workspace, because `bunfig.toml` can load lint plugins, and plugins run code.
 
 ## Development

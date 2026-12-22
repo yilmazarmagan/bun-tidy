@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Show Bun Tidy in the status bar for files that it lints or formats.
+
 ## 0.1.0
 
 First version.

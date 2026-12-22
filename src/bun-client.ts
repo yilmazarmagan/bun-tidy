@@ -1,7 +1,8 @@
 import * as vscode from 'vscode';
 import { BunNotFoundError, resolveBunPath, runBun } from './bun';
+import { findDocumentProject } from './document-project';
 import { type LintReport, parseLintReport } from './lint-report';
-import { type BunTool, findProjectRoot } from './project';
+import type { BunTool } from './project';
 import type { Status } from './status';
 
 interface RunOptions {
@@ -49,8 +50,7 @@ export class BunClient {
   }
 
   private async run({ tool, document, args, successCodes, signal }: RunOptions): Promise<string | undefined> {
-    const folder = vscode.workspace.getWorkspaceFolder(document.uri);
-    const cwd = folder && (await findProjectRoot(document.fileName, folder.uri.fsPath, tool));
+    const cwd = await findDocumentProject(document, tool);
 
     if (!cwd) {
       return undefined;
@@ -71,7 +71,7 @@ export class BunClient {
         return undefined;
       }
 
-      this.status.reportSuccess(tool);
+      this.status.reportSuccess(tool, document);
       return stdout;
     } catch (error) {
       if (signal?.aborted) {
@@ -79,7 +79,7 @@ export class BunClient {
       }
 
       if (error instanceof BunNotFoundError) {
-        this.status.reportMissingBun(tool, error.message);
+        this.status.reportMissingBun(tool, document, error.message);
       } else {
         this.status.reportFailure(tool, document, String(error));
       }
