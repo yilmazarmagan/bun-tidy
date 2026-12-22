@@ -5,12 +5,15 @@ import { type LintReport, parseLintReport } from './lint-report';
 import type { BunTool } from './project';
 import type { Status } from './status';
 
-interface RunOptions {
+interface RunOptions<T> {
   tool: BunTool;
   document: vscode.TextDocument;
   args: string[];
   /** Exit codes that carry a usable answer. */
   successCodes: number[];
+  parse: (stdout: string) => T;
+  /** The result in some words, for the output channel. */
+  summarize: (result: T) => string;
   signal?: AbortSignal;
 }
 
@@ -24,15 +27,17 @@ export class BunClient {
       document,
       args: ['--no-script', `--stdin-filepath=${document.fileName}`],
       successCodes: [0],
+      parse: (stdout) => stdout,
+      summarize: (text) => (text === document.getText() ? 'no changes' : 'formatted'),
       signal,
     });
   }
 
-  async lint(
+  lint(
     document: vscode.TextDocument,
     { fix = false, signal }: { fix?: boolean; signal?: AbortSignal } = {},
   ): Promise<LintReport | undefined> {
-    const json = await this.run({
+    return this.run({
       tool: 'lint',
       document,
       args: [
@@ -43,18 +48,28 @@ export class BunClient {
         ...(fix ? ['--fix-dry-run'] : []),
       ],
       successCodes: [0, 1],
+      parse: parseLintReport,
+      summarize: ({ problems }) => (problems.length === 1 ? '1 problem' : `${problems.length} problems`),
       signal,
     });
-
-    return json === undefined ? undefined : parseLintReport(json);
   }
 
-  private async run({ tool, document, args, successCodes, signal }: RunOptions): Promise<string | undefined> {
+  private async run<T>({
+    tool,
+    document,
+    args,
+    successCodes,
+    parse,
+    summarize,
+    signal,
+  }: RunOptions<T>): Promise<T | undefined> {
     const cwd = await findDocumentProject(document, tool);
 
     if (!cwd) {
       return undefined;
     }
+
+    const start = performance.now();
 
     try {
       const bunPath = resolveBunPath(vscode.workspace.getConfiguration('bunTidy').get('bunPath', ''));
@@ -71,8 +86,11 @@ export class BunClient {
         return undefined;
       }
 
-      this.status.reportSuccess(tool, document);
-      return stdout;
+      const result = parse(stdout);
+      const duration = Math.round(performance.now() - start);
+      this.status.reportSuccess(tool, document, `${summarize(result)} (${duration} ms)`);
+
+      return result;
     } catch (error) {
       if (signal?.aborted) {
         return undefined;

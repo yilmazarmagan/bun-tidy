@@ -48,7 +48,7 @@ If other projects use a different formatter, put `editor.defaultFormatter` in th
 
 ## Status bar
 
-**✓ Bun Tidy** shows that at least one tool is on for the active file. The tooltip lists the tools. Click the entry to show the output.
+**✓ Bun Tidy** shows that at least one tool is on for the active file. The tooltip lists the tools. Click the entry to show the output, which has the result and the time of each run.
 
 ## Settings
 

@@ -8,7 +8,7 @@ import { CONFIG_FILE } from './project';
 import { Status } from './status';
 
 export async function activate(context: vscode.ExtensionContext) {
-  const status = new Status();
+  const status = new Status(String(context.extension.packageJSON.version));
   const bun = new BunClient(status);
   const linter = new Linter(bun);
   const formatter = new Formatter(bun);

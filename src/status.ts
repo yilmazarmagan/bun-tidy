@@ -18,7 +18,8 @@ export class Status implements vscode.Disposable {
   private refreshId = 0;
   private isMissingBunShown = false;
 
-  constructor() {
+  constructor(version: string) {
+    this.output.info(`Bun Tidy ${version} started`);
     this.item.name = 'Bun Tidy';
     this.item.command = 'bunTidy.showOutput';
   }
@@ -36,7 +37,8 @@ export class Status implements vscode.Disposable {
     }
   }
 
-  reportSuccess(tool: BunTool, document: vscode.TextDocument) {
+  reportSuccess(tool: BunTool, document: vscode.TextDocument, summary: string) {
+    this.output.info(`bun ${tool} ${vscode.workspace.asRelativePath(document.uri)}: ${summary}`);
     this.failures.get(document.uri.toString())?.delete(tool);
     this.update();
   }

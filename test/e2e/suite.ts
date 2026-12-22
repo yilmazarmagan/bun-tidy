@@ -126,6 +126,9 @@ const TESTS: Record<string, () => Promise<void>> = {
   'formats on save': async () => {
     await save('app/format.ts');
     assert.equal(await read('app/format.ts'), FORMATTED);
+    await waitFor('Expected the run in the log', readLog, (text) =>
+      /bun fmt .*format\.ts: formatted \(\d+ ms\)/.test(text),
+    );
   },
   'formats SCSS on save': async () => {
     await save('app/style.scss');

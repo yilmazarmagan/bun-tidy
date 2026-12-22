@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Write each run of `bun lint` and `bun fmt` to the output, not only the failures.
+
 ## 0.1.1
 
 - Show Bun Tidy in the status bar for files that it lints or formats.
