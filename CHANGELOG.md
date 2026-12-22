@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- First release on the Visual Studio Marketplace. The extension id is now `yilmazarmagan.bun-tidy`.
+
 ## 0.1.2
 
 - Write each run of `bun lint` and `bun fmt` to the output, not only the failures.

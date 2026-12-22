@@ -119,7 +119,7 @@ const waitForQuickFix = (document: vscode.TextDocument, line: number, title: str
 
 const TESTS: Record<string, () => Promise<void>> = {
   'activates in a workspace with bunfig.toml': async () => {
-    const extension = vscode.extensions.getExtension('local.bun-tidy');
+    const extension = vscode.extensions.getExtension('yilmazarmagan.bun-tidy');
     await waitFor('Expected an active extension', () => extension?.isActive, Boolean);
     await waitForSaveActions();
   },

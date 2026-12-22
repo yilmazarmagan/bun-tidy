@@ -35,7 +35,7 @@ Add this to your VS Code settings:
 ```json
 {
   "[typescript]": {
-    "editor.defaultFormatter": "local.bun-tidy",
+    "editor.defaultFormatter": "yilmazarmagan.bun-tidy",
     "editor.formatOnSave": true
   },
   "editor.codeActionsOnSave": {

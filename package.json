@@ -2,8 +2,8 @@
   "name": "bun-tidy",
   "displayName": "Bun Tidy",
   "description": "Lint and format with bun lint and bun fmt: problems while you type, quick fixes and format on save. Unofficial.",
-  "version": "0.1.2",
-  "publisher": "local",
+  "version": "0.1.3",
+  "publisher": "yilmazarmagan",
   "license": "MIT",
   "repository": {
     "type": "git",

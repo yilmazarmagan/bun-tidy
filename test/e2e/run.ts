@@ -28,7 +28,7 @@ const UNFORMATTED = 'export const name   = "x"\n';
 
 const FILES = {
   'profile/User/settings.json': JSON.stringify({
-    'editor.defaultFormatter': 'local.bun-tidy',
+    'editor.defaultFormatter': 'yilmazarmagan.bun-tidy',
     'editor.formatOnSave': true,
     'files.eol': '\n',
     '[plaintext]': { 'files.trimTrailingWhitespace': true },
